@@ -22,13 +22,22 @@ test_sources = [
 ]
 
 requires = [
+    "pandas",
+    "numpy",
+    "yfinance",
+    "openpyxl",
+    "matplotlib",
+    "mplfinance",
+    "plyer",
 ]
 test_requires = [
     "pytest",
 ]
 
 [tool.briefcase.app.bolsapy.macOS]
-universal_build = true
+# Solo Apple Silicon: con universal_build = true falla al fusionar fontTools
+# (dependencia de matplotlib), que ya se publica como wheel universal2.
+universal_build = false
 requires = [
     "toga-cocoa~=0.5.0",
     "std-nslog~=1.0.3",

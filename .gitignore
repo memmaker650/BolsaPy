@@ -2,3 +2,6 @@
 bolsa_resumen_auto.xlsx
 
 .DS_Store
+
+# Paquetes generados por build.sh
+dist/
